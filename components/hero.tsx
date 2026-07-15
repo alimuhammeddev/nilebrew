@@ -48,6 +48,7 @@ export default function Hero() {
             width={500}
             height={400}
             preload
+            sizes="(max-width: 768px) 100vw, 448px"
             className="w-full max-w-md h-auto rounded-2xl shadow-xl"
           />
         </div>

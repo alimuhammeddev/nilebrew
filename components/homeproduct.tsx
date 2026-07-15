@@ -62,7 +62,7 @@ export default function HomeProduct() {
               y: -6,
               boxShadow: "0px 20px 40px rgba(0,0,0,0.12)",
             }}
-            className="w-full sm:w-72 bg-gray-50 rounded-md p-4 transition min-h-[300px]"
+            className="w-full sm:w-72 bg-gray-50 rounded-md p-4 transition min-h-75"
           >
             <div className="overflow-hidden rounded-sm">
               <Image
@@ -70,6 +70,7 @@ export default function HomeProduct() {
                 alt={product.name}
                 width={300}
                 height={300}
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 300px"
                 className="transition-transform duration-300 hover:scale-110"
               />
             </div>
