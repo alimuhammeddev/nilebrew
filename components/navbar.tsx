@@ -28,7 +28,7 @@ export const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <div className="flex-shrink-0">
+          <div className="shrink-0">
             <Link href="/">
               <Image
                 src="/logo.png"
@@ -77,7 +77,7 @@ export const Navbar = () => {
 
           {/* icons */}
           <div className="flex items-center space-x-4">
-            <Link href="/cart" className="relative">
+            <Link href="/cart" aria-label="shopping cart" className="relative">
               <ShoppingCart size={20}  className="text-gray-600 hover:text-[#763919] cursor-pointer"/>
               {cartCount > 0 && (
                 <span className="absolute -top-2 -right-2 bg-[#763919] text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
@@ -88,13 +88,13 @@ export const Navbar = () => {
             <div className="flex items-center">
               <ClerkLoading>
                 {/* Placeholder while Clerk hydrates */}
-                <User size={20} className="text-gray-400" />
+                <User size={20} className="text-gray-400" aria-label="Loading user profile" />
               </ClerkLoading>
 
               <ClerkLoaded>
                 <SignedOut>
                   <SignInButton mode="modal">
-                    <button className="text-gray-600 hover:text-[#763919] cursor-pointer">
+                    <button  aria-label="Sign in" className="text-gray-600 hover:text-[#763919] cursor-pointer">
                       <User size={20} />
                     </button>
                   </SignInButton>
@@ -118,7 +118,7 @@ export const Navbar = () => {
                 onClick={toggleMenu}
                 className="text-gray-600 hover:text-[#763919] cursor-pointer"
               >
-                {isOpen ? <X size={20} /> : <Menu size={20} />}
+                {isOpen ? <X size={20} /> : <Menu size={20} aria-label="Open menu" />}
               </button>
             </div>
           </div>
