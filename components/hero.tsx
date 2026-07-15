@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
@@ -9,10 +8,7 @@ export default function Hero() {
       <div className="flex lg:items-center justify-between lg:flex-row flex-col lg:gap-10 gap-6">
         
         {/* Text Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+        <div
           className="text-center lg:text-left space-y-3 lg:max-w-lg"
         >
           <h1 className="lg:text-5xl text-3xl font-extrabold text-gray-900">
@@ -25,10 +21,7 @@ export default function Hero() {
             starts here.
           </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
+          <div
             className="flex flex-col sm:flex-row gap-4 lg:justify-start md: justify-center md:mx-auto"
           >
             <a
@@ -44,14 +37,11 @@ export default function Hero() {
             >
               Order Now
             </a>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Image Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+        <div
           className="flex justify-center lg:justify-end"
         >
           <Image
@@ -60,9 +50,9 @@ export default function Hero() {
             width={500}
             height={400}
             className="w-full max-w-md h-auto rounded-2xl shadow-xl"
-            loading="eager"
+            priority
           />
-        </motion.div>
+        </div>
 
       </div>
     </section>
