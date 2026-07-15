@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 export default function Hero() {
@@ -40,7 +38,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Image Section */}
+        {/* Hero Image */}
         <div
           className="flex justify-center lg:justify-end"
         >
@@ -49,8 +47,8 @@ export default function Hero() {
             alt="Hero Image of Coffee"
             width={500}
             height={400}
+            preload
             className="w-full max-w-md h-auto rounded-2xl shadow-xl"
-            priority
           />
         </div>
 
