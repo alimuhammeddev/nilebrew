@@ -1,45 +1,55 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import products from "@/data/products";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
+import { ArrowRight, Plus } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 
-const titleVariants = {
-  hidden: { opacity: 0, x: -50, scale: 0.95 },
-  show: { opacity: 1, x: 0, scale: 1 },
-};
-
 const containerVariants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.15 } },
+  show: { transition: { staggerChildren: 0.1 } },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.92 },
+  hidden: { opacity: 0, y: 40, scale: 0.96 },
   show: { opacity: 1, y: 0, scale: 1 },
 };
 
 const homeProducts = products.filter((product) => product.showOnHome !== false);
 
 export default function HomeProduct() {
-  const router = useRouter();
   const { addToCart } = useCart();
+
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-      {/* Section */}
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
       <motion.div
-        variants={titleVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-col items-start pt-12 mb-8"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6 }}
+        className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12"
       >
-        <h1 className="lg:text-xl font-medium">Popular Coffee</h1>
-        <div className="w-16 h-0.5 bg-[#763919] rounded-full mt-1"></div>
+        <div>
+          <span className="section-eyebrow">Fan Favorites</span>
+          <h2 className="font-display mt-3 text-3xl lg:text-4xl font-semibold text-[#241509]">
+            Popular Coffee
+          </h2>
+          <p className="mt-3 max-w-md text-[#241509]/65">
+            The blends our regulars keep coming back for—bold, smooth, and
+            brewed to order.
+          </p>
+        </div>
+
+        <Link
+          href="/menu"
+          className="group hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-[#763919]"
+        >
+          View full menu
+          <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+        </Link>
       </motion.div>
 
       {/* Product Grid */}
@@ -48,40 +58,33 @@ export default function HomeProduct() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.05 }}
-        className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 lg:gap-8 gap-5"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
       >
         {homeProducts.map((product) => (
           <motion.div
             key={product.id}
             variants={cardVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{
-              y: -6,
-              boxShadow: "0px 20px 40px rgba(0,0,0,0.12)",
-            }}
-            className="w-full sm:w-72 bg-gray-50 rounded-md p-4 transition min-h-75"
+            whileHover={{ y: -6 }}
+            className="group rounded-2xl bg-white border border-black/5 overflow-hidden"
           >
-            <div className="overflow-hidden rounded-sm">
+            <div className="relative aspect-square overflow-hidden">
               <Image
                 src={product.image}
                 alt={product.name}
-                width={300}
-                height={300}
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 300px"
-                className="transition-transform duration-300 hover:scale-110"
+                fill
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
             </div>
 
-            <div className="mt-4 bg-white p-2">
-              <h2 className="lg:text-lg font-semibold">{product.name}</h2>
-              <p className="text-sm text-gray-500 mt-1">
-                {product.description}
-              </p>
+            <div className="p-5">
+              <h3 className="font-display text-lg font-semibold text-[#241509]">
+                {product.name}
+              </h3>
+              <p className="text-sm text-[#241509]/55 mt-1">{product.description}</p>
               <div className="flex items-center justify-between mt-4">
-                <span className="lg:text-lg font-bold text-[#763919]">
+                <span className="text-lg font-bold text-[#763919]">
                   ₦{product.price.toLocaleString()}
                 </span>
                 <button
@@ -91,12 +94,13 @@ export default function HomeProduct() {
                       name: product.name,
                       price: product.price,
                       image: product.image,
-                    })
+                    });
                     toast.success(`${product.name} added to cart`);
                   }}
-                  className="bg-[#763919] text-white px-4 py-2 rounded-sm text-sm font-medium hover:bg-[#5c2b12] transition cursor-pointer"
+                  aria-label={`Add ${product.name} to cart`}
+                  className="flex items-center justify-center h-10 w-10 rounded-full bg-[#763919]/10 text-[#763919] hover:bg-[#763919] hover:text-white transition-colors cursor-pointer"
                 >
-                  Add to Cart
+                  <Plus size={18} />
                 </button>
               </div>
             </div>
@@ -104,12 +108,14 @@ export default function HomeProduct() {
         ))}
       </motion.div>
 
-      <button
-        onClick={() => router.push("/menu")}
-        className="mt-10 bg-[#763919] text-white px-6 py-3 text-sm font-medium hover:bg-[#5c2b12] transition justify-center mx-auto flex rounded-sm cursor-pointer"
-      >
-        View All Products
-      </button>
+      <div className="mt-10 flex sm:hidden justify-center">
+        <Link
+          href="/menu"
+          className="inline-flex items-center gap-2 rounded-full bg-[#763919] text-white px-6 py-3 text-sm font-semibold"
+        >
+          View Full Menu <ArrowRight size={16} />
+        </Link>
+      </div>
     </section>
   );
 }

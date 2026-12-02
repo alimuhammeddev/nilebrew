@@ -1,7 +1,109 @@
-@import url('https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@1..900&display=swap');
 @import "tailwindcss";
 
+:root {
+  --color-espresso: #2b1710;
+  --color-bark: #4a2819;
+  --color-brand: #763919;
+  --color-brand-dark: #5c2b12;
+  --color-brand-light: #8f4a24;
+  --color-gold: #c3963f;
+  --color-gold-light: #e8c77c;
+  --color-cream: #faf5ec;
+  --color-cream-soft: #f3e9da;
+  --color-ink: #241509;
+
+  --font-display: var(--font-hepta-slab);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'Hepta Slab', serif;
-  font-optical-sizing: auto;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+::selection {
+  background-color: var(--color-brand);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-brand-light);
+  border-radius: 999px;
+  border: 2px solid var(--color-cream);
+}
+
+@theme inline {
+  --font-display: var(--font-hepta-slab);
+  --font-sans: var(--font-inter);
+  --color-espresso: var(--color-espresso);
+  --color-bark: var(--color-bark);
+  --color-brand: var(--color-brand);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-brand-light: var(--color-brand-light);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-cream: var(--color-cream);
+  --color-cream-soft: var(--color-cream-soft);
+  --color-ink: var(--color-ink);
+}
+
+@layer utilities {
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+
+  .section-eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    background: var(--color-gold);
+    display: inline-block;
+  }
+
+  .bg-grain {
+    background-image: radial-gradient(
+        circle at 1px 1px,
+        rgba(118, 57, 25, 0.07) 1px,
+        transparent 0
+      );
+    background-size: 20px 20px;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
 }

@@ -1,19 +1,19 @@
+import type { Metadata } from "next";
 import Footer from "@/components/footer";
 import MenuProduct from "@/components/menuproduct";
 import { Navbar } from "@/components/navbar";
 
+export const metadata: Metadata = {
+  title: "Menu",
+  description: "Browse Nile Brew's full coffee menu and order your favorite blend online.",
+};
+
 export default function Menu() {
   return (
-    <section>
-      <div>
-        <Navbar />
-      </div>
-      <div>
-        <MenuProduct />
-      </div>
-      <div>
-        <Footer />
-      </div>
-    </section>
+    <main>
+      <Navbar />
+      <MenuProduct />
+      <Footer />
+    </main>
   );
 }
