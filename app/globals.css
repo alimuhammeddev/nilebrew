@@ -12,8 +12,8 @@
   --color-cream-soft: #f3e9da;
   --color-ink: #241509;
 
-  --font-display: var(--font-hepta-slab);
-  --font-sans: var(--font-inter);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Inter, Arial, Helvetica, sans-serif;
 }
 
 html {
@@ -46,8 +46,8 @@ body {
 }
 
 @theme inline {
-  --font-display: var(--font-hepta-slab);
-  --font-sans: var(--font-inter);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Inter, Arial, Helvetica, sans-serif;
   --color-espresso: var(--color-espresso);
   --color-bark: var(--color-bark);
   --color-brand: var(--color-brand);

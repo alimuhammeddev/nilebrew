@@ -1,21 +1,8 @@
 import type { Metadata } from "next";
-import { Hepta_Slab, Inter } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CartProvider } from "@/context/CartContext";
 import { Toaster } from "react-hot-toast";
-
-const heptaSlab = Hepta_Slab({
-  variable: "--font-hepta-slab",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 const siteUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://nilebrew-dl9u.vercel.app").trim();
 
@@ -67,7 +54,7 @@ export default function RootLayout({
       <html lang="en" suppressHydrationWarning>
         <body
           suppressHydrationWarning
-          className={`${heptaSlab.variable} ${inter.variable} font-sans antialiased`}
+          className="font-sans antialiased"
         >
           <CartProvider>
             {children}
